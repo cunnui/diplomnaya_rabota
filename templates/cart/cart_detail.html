@@ -1,0 +1,21 @@
+{% extends 'base.html' %}
+{% block title %}Корзина | MarketPlace{% endblock %}
+{% block content %}
+<main class="container py-5">
+  <h1 class="mb-4">Корзина</h1>
+  {% if items %}
+  <div class="row"><div class="col-lg-8">
+    {% for item in items %}
+    <div class="card mb-3 border-0 shadow-sm"><div class="card-body d-flex align-items-center gap-3">
+      {% if item.variant.product.image %}<img src="{{ item.variant.product.image.url }}" style="width:90px;height:90px;object-fit:cover" alt="{{ item.variant.product.title }}">{% endif %}
+      <div class="flex-grow-1"><h2 class="h5">{{ item.variant.product.title }}</h2>
+        <div class="text-muted">{{ item.variant.color.name }} · {{ item.variant.size.name }}</div>
+        <div>{{ item.price }} сум × {{ item.quantity }} = {{ item.total_price }} сум</div>
+      </div>
+      <form method="post" action="{% url 'remove_from_cart' item.variant.id %}">{% csrf_token %}<button class="btn btn-outline-danger"><i class="bi bi-trash"></i></button></form>
+    </div></div>
+    {% endfor %}
+  </div><div class="col-lg-4"><div class="card border-0 shadow-sm"><div class="card-body"><h2 class="h4">Итого: {{ cart.total_price }} сум</h2><a class="btn btn-dark w-100 mt-3" href="{% url 'checkout' %}">Оформить заказ</a></div></div></div></div>
+  {% else %}<div class="alert alert-light border">Корзина пуста. <a href="{% url 'home' %}">Перейти в каталог</a></div>{% endif %}
+</main>
+{% endblock %}

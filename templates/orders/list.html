@@ -1,0 +1,20 @@
+{% extends 'base.html' %}
+{% block title %}Мои заказы | MarketPlace{% endblock %}
+{% block content %}
+<main class="container py-5">
+  <h1 class="mb-4">Мои заказы</h1>
+  {% for order in orders %}
+  <div class="card border-0 shadow-sm mb-3">
+    <div class="card-body">
+      <div class="d-flex justify-content-between">
+        <h2 class="h5">Заказ №{{ order.id }}</h2>
+        <span class="badge text-bg-dark">{{ order.get_status_display }}</span>
+      </div>
+      <div class="text-muted small mb-2">{{ order.created_at|date:'d.m.Y H:i' }} · {{ order.get_delivery_method_display }} · {{ order.get_payment_method_display }}</div>
+      {% for item in order.items.all %}<div>{{ item.variant.product.title }} × {{ item.quantity }} — {{ item.total_price }} сум</div>{% endfor %}
+      <div class="fw-bold mt-2">Итого: {{ order.total_price }} сум</div>
+    </div>
+  </div>
+  {% empty %}<div class="alert alert-light border">У вас пока нет заказов.</div>{% endfor %}
+</main>
+{% endblock %}

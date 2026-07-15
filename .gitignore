@@ -1,0 +1,21 @@
+
+__pycache__/
+*.py[cod]
+*.pyo
+
+venv/
+.venv/
+env/
+
+
+.vscode/
+.idea/
+
+#
+.DS_Store
+Thumbs.db
+
+.env
+
+# Collected static (если используешь collectstatic)
+staticfiles/

@@ -1,0 +1,1041 @@
+{% extends 'base.html' %}
+
+{% block title %}
+{{ product.title }}
+{% endblock %}
+
+{% block css %}
+<style>
+
+body{
+    background:#f4f5f7;
+}
+
+/* ===========================
+   Общая страница
+=========================== */
+
+.product-page{
+    padding:45px 0 70px;
+}
+
+/* ===========================
+   Галерея
+=========================== */
+
+.gallery-card{
+
+    background:#fff;
+
+    border-radius:24px;
+
+    padding:25px;
+
+    box-shadow:0 15px 45px rgba(0,0,0,.08);
+
+}
+
+.thumbnail-list{
+
+    display:flex;
+
+    flex-direction:column;
+
+    gap:14px;
+
+}
+
+.thumbnail{
+
+    width:100%;
+
+    height:95px;
+
+    object-fit:cover;
+
+    border-radius:16px;
+
+    border:2px solid transparent;
+
+    cursor:pointer;
+
+    transition:.3s;
+
+    background:#fafafa;
+
+}
+
+.thumbnail:hover{
+
+    border-color:#111;
+
+    transform:translateY(-3px);
+
+}
+
+.thumbnail.active{
+
+    border-color:#111;
+
+}
+
+.image-box{
+
+    width:100%;
+
+    height:680px;
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    background:#fafafa;
+
+    border-radius:20px;
+
+    overflow:hidden;
+
+}
+
+.image-box img{
+
+    width:100%;
+
+    height:100%;
+
+    object-fit:contain;
+
+    transition:.4s;
+
+}
+
+.image-box img:hover{
+
+    transform:scale(1.05);
+
+}
+
+/* ===========================
+   Правая колонка
+=========================== */
+
+.buy-card{
+
+    background:white;
+
+    border-radius:24px;
+
+    padding:35px;
+
+    box-shadow:0 15px 45px rgba(0,0,0,.08);
+
+    position:sticky;
+
+    top:25px;
+
+}
+
+.product-title{
+
+    font-size:34px;
+
+    font-weight:700;
+
+    line-height:1.35;
+
+}
+
+.product-price{
+
+    font-size:44px;
+
+    font-weight:700;
+
+    margin:22px 0;
+
+}
+
+/* ===========================
+   Блоки
+=========================== */
+
+.section-title{
+
+    font-size:18px;
+
+    font-weight:700;
+
+    margin-bottom:12px;
+
+}
+
+.option-btn{
+
+    min-width:75px;
+
+    height:48px;
+
+    padding:0 20px;
+
+    border-radius:14px;
+
+    border:1px solid #ddd;
+
+    background:white;
+
+    transition:.25s;
+
+    font-weight:600;
+
+}
+
+.option-btn:hover{
+
+    border-color:#111;
+
+    transform:translateY(-2px);
+
+}
+
+.option-btn.active{
+
+    background:#111;
+
+    color:white;
+
+    border-color:#111;
+
+}
+
+/* ===========================
+   Наличие
+=========================== */
+
+.stock-box{
+
+    margin-top:22px;
+
+    padding:16px 20px;
+
+    border-radius:16px;
+
+    background:#edf8ef;
+
+    border:1px solid #cbe8d0;
+
+    font-weight:600;
+
+}
+
+/* ===========================
+   Кнопки
+=========================== */
+
+.buy-btn{
+
+    height:58px;
+
+    border-radius:14px;
+
+    font-size:18px;
+
+    font-weight:600;
+
+    transition:.3s;
+
+}
+
+.buy-btn:hover{
+
+    transform:translateY(-2px);
+
+}
+
+.favorite-btn{
+
+    height:56px;
+
+    border-radius:14px;
+
+}
+
+/* ===========================
+   Преимущества
+=========================== */
+
+.info-box{
+
+    margin-top:25px;
+
+    border-top:1px solid #ececec;
+
+    padding-top:20px;
+
+}
+
+.info-item{
+
+    display:flex;
+
+    align-items:center;
+
+    gap:12px;
+
+    margin-bottom:16px;
+
+}
+
+.info-item i{
+
+    font-size:24px;
+
+}
+
+/* ===========================
+   Описание
+=========================== */
+
+.description-card{
+
+    margin-top:45px;
+
+    background:white;
+
+    border-radius:24px;
+
+    padding:35px;
+
+    box-shadow:0 15px 45px rgba(0,0,0,.08);
+
+}
+
+.description-title{
+
+    font-size:30px;
+
+    font-weight:700;
+
+    margin-bottom:25px;
+
+}
+
+/* ===========================
+   Адаптивность
+=========================== */
+
+@media(max-width:991px){
+
+.buy-card{
+
+    position:static;
+
+    margin-top:25px;
+
+}
+
+.image-box{
+
+    height:500px;
+
+}
+
+}
+
+@media(max-width:768px){
+
+.image-box{
+
+    height:330px;
+
+}
+
+.thumbnail{
+
+    height:70px;
+
+}
+
+.product-title{
+
+    font-size:28px;
+
+}
+
+.product-price{
+
+    font-size:36px;
+
+}
+
+}
+
+</style>
+{% endblock %}
+
+{% block content %}
+
+<div class="container product-page">
+
+<div class="row g-4">
+
+<div class="col-lg-7">
+
+<div class="gallery-card">
+
+<div class="row g-4">
+
+<div class="col-2">
+
+<div class="thumbnail-list">
+
+{% if product.image %}
+
+<img
+src="{{ product.image.url }}"
+class="thumbnail active"
+id="firstThumb">
+
+{% endif %}
+
+{% for image in images %}
+
+<img
+src="{{ image.image.url }}"
+class="thumbnail">
+
+{% endfor %}
+
+</div>
+
+</div>
+
+<div class="col-10">
+
+<div class="image-box">
+
+{% if product.image %}
+
+<img
+id="mainImage"
+src="{{ product.image.url }}"
+alt="{{ product.title }}">
+
+{% endif %}
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+    <div class="col-lg-5">
+
+<div class="buy-card">
+
+<span class="badge bg-dark mb-3 px-3 py-2">
+
+Новинка
+
+</span>
+
+<h1 class="product-title">
+
+{{ product.title }}
+
+</h1>
+
+<div class="d-flex align-items-center gap-3 mt-3 mb-2">
+
+<div class="text-warning">
+
+<i class="bi bi-star-fill"></i>
+<span>{{ average_rating|default:0|floatformat:1 }} / 5</span>
+
+</div>
+
+<span class="text-muted">
+
+({{ reviews|length }} отзывов)
+
+</span>
+
+</div>
+
+<div class="product-price">
+
+{{ product.price }} сум
+
+</div>
+
+<hr>
+
+<div class="section-title">
+
+Цвет
+
+</div>
+
+<div class="d-flex flex-wrap gap-2 mb-4">
+
+{% for color in colors %}
+
+<button
+type="button"
+class="option-btn color-btn"
+data-color="{{ color.id }}">
+
+{{ color.name }}
+
+</button>
+
+{% endfor %}
+
+</div>
+
+<div class="section-title">
+
+Размер
+
+</div>
+
+<div
+id="sizesContainer"
+class="d-flex flex-wrap gap-2">
+
+{% for variant in variants %}
+
+<button
+type="button"
+class="option-btn size-btn"
+data-color="{{ variant.color.id }}"
+data-size="{{ variant.size.id }}"
+data-stock="{{ variant.stock }}"
+data-variant="{{ variant.id }}"
+style="display:none;">
+
+{{ variant.size.name }}
+
+</button>
+
+{% endfor %}
+
+</div>
+
+<div
+id="stockInfo"
+class="stock-box mt-4">
+
+Выберите цвет
+
+</div>
+
+<a
+href="{% if user.is_authenticated %}#{% else %}{% url 'login' %}?next={{ request.path|urlencode }}{% endif %}"
+id="addToCartBtn"
+data-authenticated="{{ user.is_authenticated|yesno:'true,false' }}"
+class="btn btn-dark w-100 buy-btn mt-4">
+
+<i class="bi bi-cart3"></i>
+
+Добавить в корзину
+
+</a>
+
+<form method="post" action="{% url 'toggle_favorite' product.pk %}">
+{% csrf_token %}
+<input type="hidden" name="next" value="{{ request.path }}">
+<button type="submit"
+class="btn btn-outline-dark w-100 favorite-btn mt-3">
+
+<i class="bi bi-heart"></i>
+
+Добавить в избранное
+
+</button>
+</form>
+
+<div class="info-box">
+
+<div class="info-item">
+
+<i class="bi bi-truck text-success"></i>
+
+<div>
+
+<strong>Бесплатная доставка</strong>
+
+<div class="text-muted small">
+
+по всему Узбекистану
+
+</div>
+
+</div>
+
+</div>
+
+<div class="info-item">
+
+<i class="bi bi-arrow-repeat text-primary"></i>
+
+<div>
+
+<strong>Возврат товара</strong>
+
+<div class="text-muted small">
+
+в течение 14 дней
+
+</div>
+
+</div>
+
+</div>
+
+<div class="info-item">
+
+<i class="bi bi-shield-check text-warning"></i>
+
+<div>
+
+<strong>Гарантия качества</strong>
+
+<div class="text-muted small">
+
+только оригинальная продукция
+
+</div>
+
+</div>
+
+</div>
+
+<div class="info-item">
+
+<i class="bi bi-credit-card text-danger"></i>
+
+<div>
+
+<strong>Оплата</strong>
+
+<div class="text-muted small">
+
+наличными или картой
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+    <!-- Описание -->
+
+<div class="description-card">
+
+    <div class="row">
+
+        <div class="col-lg-8">
+
+            <h2 class="description-title">
+
+                Описание товара
+
+            </h2>
+
+            <div class="text-secondary fs-5 lh-lg">
+
+                {{ product.description|linebreaks }}
+
+            </div>
+
+        </div>
+
+        <div class="col-lg-4">
+
+            <div class="card border-0 shadow-sm rounded-4">
+
+                <div class="card-body">
+
+                    <h4 class="fw-bold mb-4">
+
+                        Характеристики
+
+                    </h4>
+
+                    <div class="d-flex justify-content-between mb-3">
+
+                        <span class="text-muted">
+
+                            Категория
+
+                        </span>
+
+                        <strong>
+
+                            {{ product.category.title }}
+
+                        </strong>
+
+                    </div>
+
+                    <hr>
+
+                    <div class="d-flex justify-content-between mb-3">
+
+                        <span class="text-muted">
+
+                            Цветов
+
+                        </span>
+
+                        <strong>
+
+                            {{ colors|length }}
+
+                        </strong>
+
+                    </div>
+
+                    <hr>
+
+                    <div class="d-flex justify-content-between mb-3">
+
+                        <span class="text-muted">
+
+                            Размеров
+
+                        </span>
+
+                        <strong>
+
+                            {{ sizes|length }}
+
+                        </strong>
+
+                    </div>
+
+                    <hr>
+
+                    <div class="d-flex justify-content-between">
+
+                        <span class="text-muted">
+
+                            Артикул
+
+                        </span>
+
+                        <strong>
+
+                            #{{ product.id }}
+
+                        </strong>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- Похожие товары -->
+
+<div class="mt-5">
+
+    <div class="d-flex justify-content-between align-items-center mb-4">
+
+        <h2 class="fw-bold">
+
+            Вам также может понравиться
+
+        </h2>
+
+        <a href="{% url 'home' %}"
+
+           class="btn btn-outline-dark rounded-pill">
+
+            Смотреть все
+
+        </a>
+
+    </div>
+
+    <div class="row g-4">
+
+        {% for item in product.category.products.all|slice:":4" %}
+
+            {% if item.id != product.id %}
+
+            <div class="col-lg-3 col-md-6">
+
+                <a href="{% url 'product_detail' item.pk %}"
+
+                   class="text-decoration-none text-dark">
+
+                    <div class="card border-0 shadow-sm rounded-4 h-100">
+
+                        {% if item.image %}
+
+                        <img
+
+                                src="{{ item.image.url }}"
+
+                                class="card-img-top"
+
+                                style="height:260px;object-fit:cover;">
+
+                        {% endif %}
+
+                        <div class="card-body">
+
+                            <h5 class="fw-bold">
+
+                                {{ item.title|truncatechars:35 }}
+
+                            </h5>
+
+                            <p class="text-muted small">
+
+                                {{ item.description|truncatechars:70 }}
+
+                            </p>
+
+                            <div class="fs-4 fw-bold">
+
+                                {{ item.price }} сум
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </a>
+
+            </div>
+
+            {% endif %}
+
+        {% endfor %}
+
+    </div>
+
+</div>
+
+</div>
+<section class="container pb-5"><div class="description-card"><h2 class="description-title">Отзывы</h2>{% if user.is_authenticated %}<form method="post" action="{% url 'add_review' product.pk %}" class="mb-4">{% csrf_token %}<div class="row g-2"><div class="col-md-3">{{ review_form.rating }}</div><div class="col-md-9">{{ review_form.text }}</div></div><button class="btn btn-dark mt-2">Сохранить отзыв</button></form>{% else %}<p><a href="{% url 'login' %}?next={{ request.path }}">Войдите</a>, чтобы оставить отзыв.</p>{% endif %}{% for review in reviews %}<article class="border-top py-3"><strong>{{ review.user.username }}</strong><span class="float-end text-warning">★ {{ review.rating }}/5</span><p class="mb-0 mt-2">{{ review.text }}</p></article>{% empty %}<p class="text-muted">Отзывов пока нет.</p>{% endfor %}</div></section>
+{% endblock %}
+{% block js %}
+
+<script>
+
+document.addEventListener("DOMContentLoaded", function(){
+
+    const thumbnails = document.querySelectorAll(".thumbnail");
+    const mainImage = document.getElementById("mainImage");
+
+    const colorButtons = document.querySelectorAll(".color-btn");
+    const sizeButtons = document.querySelectorAll(".size-btn");
+
+    const stockInfo = document.getElementById("stockInfo");
+    const addToCartBtn = document.getElementById("addToCartBtn");
+
+    let selectedColor = null;
+    let selectedVariant = null;
+
+    // =========================
+    // Галерея
+    // =========================
+
+    thumbnails.forEach(image=>{
+
+        image.addEventListener("click",function(){
+
+            thumbnails.forEach(img=>img.classList.remove("active"));
+
+            this.classList.add("active");
+
+            mainImage.style.opacity="0";
+
+            setTimeout(()=>{
+
+                mainImage.src=this.src;
+
+                mainImage.style.opacity="1";
+
+            },150);
+
+        });
+
+    });
+
+    // =========================
+    // Цвет
+    // =========================
+
+    colorButtons.forEach(button=>{
+
+        button.addEventListener("click",function(){
+
+            selectedColor=this.dataset.color;
+
+            selectedVariant=null;
+
+            colorButtons.forEach(btn=>btn.classList.remove("active"));
+
+            this.classList.add("active");
+
+            stockInfo.innerHTML="Выберите размер";
+
+            sizeButtons.forEach(size=>{
+
+                size.classList.remove("active");
+
+                if(size.dataset.color===selectedColor){
+
+                    size.style.display="inline-block";
+
+                }else{
+
+                    size.style.display="none";
+
+                }
+
+            });
+
+        });
+
+    });
+
+    // =========================
+    // Размер
+    // =========================
+
+    sizeButtons.forEach(button=>{
+
+        button.addEventListener("click",function(){
+
+            selectedVariant=this.dataset.variant;
+
+            sizeButtons.forEach(btn=>{
+
+                if(btn.dataset.color===selectedColor){
+
+                    btn.classList.remove("active");
+
+                }
+
+            });
+
+            this.classList.add("active");
+
+            stockInfo.innerHTML=`
+                <i class="bi bi-check-circle-fill text-success"></i>
+                В наличии:
+                <strong>${this.dataset.stock}</strong> шт.
+            `;
+
+        });
+
+    });
+
+    // =========================
+    // Добавить в корзину
+    // =========================
+
+    addToCartBtn.addEventListener("click",function(e){
+
+        if (this.dataset.authenticated !== "true") {
+            return;
+        }
+
+        e.preventDefault();
+
+        if(selectedVariant===null){
+
+            stockInfo.innerHTML=`
+                <span class="text-danger">
+                    Сначала выберите цвет и размер
+                </span>
+            `;
+
+            return;
+
+        }
+
+        fetch("/cart/add/"+selectedVariant+"/",{
+
+            method:"POST",
+
+            headers:{
+                "X-CSRFToken":document.querySelector("[name=csrfmiddlewaretoken]").value,
+                "X-Requested-With":"XMLHttpRequest"
+            }
+
+        })
+
+        .then(response=>response.json())
+
+        .then(data=>{
+
+            if(data.success){
+
+                document.getElementById("cartCounter").innerHTML=data.cart_count;
+
+                stockInfo.innerHTML=`<i class="bi bi-check-circle-fill text-success"></i> ${data.message}`;
+                addToCartBtn.innerHTML=`
+                    <i class="bi bi-check-lg"></i>
+                    Добавлено
+                `;
+
+                addToCartBtn.classList.remove("btn-dark");
+
+                addToCartBtn.classList.add("btn-success");
+
+                setTimeout(()=>{
+
+                    addToCartBtn.innerHTML=`
+                        <i class="bi bi-cart3"></i>
+                        Добавить в корзину
+                    `;
+
+                    addToCartBtn.classList.remove("btn-success");
+
+                    addToCartBtn.classList.add("btn-dark");
+
+                },2000);
+
+            } else {
+
+                stockInfo.innerHTML=`
+                    <span class="text-danger">${data.message || 'Не удалось добавить товар.'}</span>
+                `;
+
+            }
+
+        });
+
+    });
+
+});
+
+</script>
+
+{% endblock %}

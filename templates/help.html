@@ -1,0 +1,189 @@
+{% extends 'base.html' %}
+
+{% block title %}
+Помощь
+{% endblock %}
+
+{% block content %}
+
+<!-- первый  блок -->
+<section class="py-5 bg-dark text-white">
+
+    <div class="container text-center">
+
+        <h1 class="display-4 fw-bold">
+            Центр поддержки
+        </h1>
+
+        <p class="lead">
+            Ответы на самые популярные вопросы и связь с нашей командой.
+        </p>
+
+    </div>
+
+</section>
+<!-- FAQ -->
+<section class="container py-5">
+    <h2 class="fw-bold text-center mb-5">
+        Часто задаваемые вопросы
+    </h2>
+    <div class="accordion" id="faqAccordion">
+
+        <div class="accordion-item">
+
+            <h2 class="accordion-header">
+
+                <button class="accordion-button"
+                        type="button"
+                        data-bs-toggle="collapse"
+                        data-bs-target="#q1">
+
+                    Как оформить заказ?
+
+                </button>
+
+            </h2>
+
+            <div id="q1"
+                 class="accordion-collapse collapse show"
+                 data-bs-parent="#faqAccordion">
+
+                <div class="accordion-body">
+
+                    Выберите понравившийся товар,
+                    добавьте его в корзину,
+                    заполните данные для доставки
+                    и подтвердите заказ.
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="accordion-item">
+
+            <h2 class="accordion-header">
+
+                <button class="accordion-button collapsed"
+                        data-bs-toggle="collapse"
+                        data-bs-target="#q2">
+
+                    Как подобрать размер?
+
+                </button>
+
+            </h2>
+
+            <div id="q2"
+                 class="accordion-collapse collapse"
+                 data-bs-parent="#faqAccordion">
+
+                <div class="accordion-body">
+
+                    На странице каждого товара
+                    будет доступна таблица размеров.
+                    Если останутся вопросы —
+                    мы всегда поможем подобрать размер.
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="accordion-item">
+
+            <h2 class="accordion-header">
+
+                <button class="accordion-button collapsed"
+                        data-bs-toggle="collapse"
+                        data-bs-target="#q3">
+
+                    Можно ли вернуть товар?
+
+                </button>
+
+            </h2>
+
+            <div id="q3"
+                 class="accordion-collapse collapse"
+                 data-bs-parent="#faqAccordion">
+
+                <div class="accordion-body">
+
+                    Да.
+                    Если товар не подошел по размеру
+                    или имеет производственный дефект,
+                    вы можете оформить возврат
+                    согласно правилам магазина.
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="accordion-item">
+
+            <h2 class="accordion-header">
+
+                <button class="accordion-button collapsed"
+                        data-bs-toggle="collapse"
+                        data-bs-target="#q4">
+
+                    Сколько занимает доставка?
+
+                </button>
+
+            </h2>
+
+            <div id="q4"
+                 class="accordion-collapse collapse"
+                 data-bs-parent="#faqAccordion">
+
+                <div class="accordion-body">
+
+                    Обычно доставка занимает
+                    от 1 до 5 рабочих дней
+                    в зависимости от региона.
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+</section>
+<!-- Телега блок -->
+<section class="py-5 bg-dark text-white">
+
+    <div class="container text-center">
+
+        <h2 class="fw-bold mb-3">
+            Остались вопросы?
+        </h2>
+
+        <p class="lead text-light mb-5">
+            Если вы не нашли нужную информацию,
+            напишите нам в Telegram.
+            Мы всегда рады помочь!
+        </p>
+        <a href="https://t.me/CunNui"
+           target="_blank"
+           class="btn btn-dark btn-lg px-5">
+
+            <i class="bi bi-send-fill"></i>
+            Написать в Telegram
+
+        </a>
+
+    </div>
+
+    </div>
+
+    </div>
+
+</section>
+{% endblock %}
